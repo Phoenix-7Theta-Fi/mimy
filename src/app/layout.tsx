@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "../context/AuthContext";
+import ToasterProvider from "../components/ToasterProvider";
+import { NotificationListener } from "../components/NotificationListener";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -31,6 +33,8 @@ export default function RootLayout({
         className={`${fraunces.variable} ${dmSans.variable} antialiased bg-background text-foreground`}
       >
         <AuthProvider>
+          <ToasterProvider />
+          <NotificationListener />
           {children}
         </AuthProvider>
       </body>

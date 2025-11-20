@@ -58,4 +58,20 @@ export interface Match {
   userBId: string; // Receiver
   createdAt: number; // Timestamp
   status: "active" | "closed";
+  lastMessage?: string | null;
+  lastMessageAt?: number | null;
+}
+
+export interface Message {
+  id: string;
+  matchId: string;
+  senderId: string;
+  text?: string;
+  imageUrl?: string;
+  type: 'text' | 'image';
+  createdAt: number;
+}
+
+export interface MatchWithUser extends Match {
+  otherUser: UserProfile | null;
 }

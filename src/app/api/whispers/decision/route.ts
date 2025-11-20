@@ -74,6 +74,8 @@ export async function POST(request: NextRequest) {
           userBId: data.receiverId,
           createdAt: now,
           status: "active",
+          lastMessage: null,
+          lastMessageAt: null,
         });
 
         return { decision: "approve" as const, matchId: matchRef.id };
